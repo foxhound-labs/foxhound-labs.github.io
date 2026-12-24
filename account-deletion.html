@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account &amp; Data Deletion — Queueline by Foxhound Labs</title>
+  <meta name="description" content="How to request deletion of your optional Queueline Google Sign-In account and Cloud Firestore synced data." />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-subtle: #F4EDE3;
+      --text: #1B1815;
+      --muted: #5C534A;
+      --border: #E5DBD0;
+      --accent: #C86A14;
+      --accent-soft: rgba(200, 106, 20, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111316;
+        --surface: #1A1D21;
+        --surface-subtle: #22262B;
+        --text: #F4EFE9;
+        --muted: #B6ADA4;
+        --border: #2E333A;
+        --accent: #F09A3E;
+        --accent-soft: rgba(240, 154, 62, 0.15);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-title { font-weight: 700; font-size: 18px; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    nav a.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; }
+    .meta { margin: 0 0 24px; font-size: 14px; color: var(--muted); }
+    .callout {
+      background: var(--surface-subtle);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 0 0 26px;
+      font-size: 15px;
+    }
+    h2 { margin: 28px 0 10px; font-size: 19px; line-height: 1.3; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-subtle);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .cta-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      main { padding: 22px 18px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <div class="brand-mark" aria-hidden="true">Q</div>
+        <div>
+          <div class="brand-title">Queueline</div>
+          <div class="brand-sub">Crafted by Foxhound Labs</div>
+        </div>
+      </a>
+      <nav aria-label="Legal navigation">
+        <a href="./">Overview</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="account-deletion.html" class="active">Account &amp; Data Deletion</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Queueline Account &amp; Data Deletion</h1>
+      <p class="meta"><strong>App:</strong> Queueline (<code>com.foxhoundlabs.queueline</code> &amp; Web) &middot; <strong>Developer:</strong> Foxhound Labs &middot; <strong>Updated:</strong> December 24, 2026</p>
+
+      <div class="callout">
+        <strong>Never signed in to Google Sync?</strong> Queueline does not hold any account or cloud data for you—everything lives strictly on your device. Simply uninstall the app (or clear browser site data on Web) to remove all local data immediately.
+      </div>
+
+      <h2>How to Request Deletion of Your Queueline Account &amp; Cloud Data</h2>
+      <p>If you signed in with Google to use Queueline's optional Cloud Sync, you can request permanent deletion of your Queueline account and all associated cloud data at any time:</p>
+      <ol>
+        <li>Send an email to <a href="mailto:support.foxhoundlabs@gmail.com"><strong>support.foxhoundlabs@gmail.com</strong></a> from the <strong>Google email address</strong> you used to sign in to Queueline.</li>
+        <li>Use the subject line: <code>Queueline Account &amp; Data Deletion Request</code>.</li>
+        <li>Let us know whether you want <strong>full account and cloud data deletion</strong> (default) or <strong>partial cloud data deletion</strong> (for example, clearing your synced library while keeping your sign-in).</li>
+      </ol>
+      <p><a class="cta-btn" href="mailto:support.foxhoundlabs@gmail.com?subject=Queueline%20Account%20%26%20Data%20Deletion%20Request&amp;body=Hello%20Foxhound%20Labs%2C%0A%0APlease%20permanently%20delete%20my%20Queueline%20account%20and%20all%20cloud-synced%20data%20associated%20with%20this%20Google%20email%20address.%0A%0ARequest%20type%20(choose%20one)%3A%0A-%20Full%20account%20%2B%20all%20cloud%20data%20deletion%0A-%20Cloud%20library%20data%20only%20(keep%20account)%0A%0AThank%20you.">Email Deletion Request</a></p>
+
+      <h2>What Data Is Deleted</h2>
+      <p>Once we verify your email matches your Queueline account, we permanently delete:</p>
+      <ul>
+        <li><strong>Firebase Authentication Account:</strong> Your Queueline authentication record (UID, email link, and display profile reference). <em>Note: This only removes your Queueline sign-in and does not affect your Google account itself.</em></li>
+        <li><strong>Cloud Firestore Synced Library (<code>/users/{uid}</code>):</strong>
+          <ul>
+            <li>All synced podcast RSS feed subscriptions</li>
+            <li>All episode playback positions and played history</li>
+            <li>Your synced Up Next queue order</li>
+            <li>All synced offline download manifest entries</li>
+            <li>All synced app settings and Car Mode Bluetooth device preferences</li>
+            <li>Any user-linked bug report records stored under your account</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>Deleting Local Data on Your Device</h2>
+      <p>Because downloaded podcast audio files and local caches stay on your device, please also:</p>
+      <ul>
+        <li><strong>Android:</strong> Sign out in <strong>Settings &rarr; Google Sync</strong>, then uninstall Queueline or tap <strong>App info &rarr; Storage &rarr; Clear storage</strong>.</li>
+        <li><strong>Web / PWA:</strong> Sign out in <strong>Settings &rarr; Google Sync</strong> and clear site storage for Queueline in your browser settings.</li>
+      </ul>
+
+      <h2>Processing Timeline &amp; Non-Personal Exceptions</h2>
+      <ul>
+        <li><strong>Timeline:</strong> We acknowledge requests promptly and complete permanent deletion within <strong>30 days</strong> (typically within 7 days).</li>
+        <li><strong>What Cannot Be Linked to Your Account:</strong> Anonymous, aggregated product analytics in Google Analytics 4 are not associated with your email or user ID and therefore contain no personal account data to delete. If you previously submitted a bug report that was relayed to our issue tracker without personal details, it remains anonymized; if you accidentally included personal information in a bug report, mention it in your email and we will remove it as well.</li>
+      </ul>
+
+      <p>For full details on what data Queueline collects and how we protect it, see our <a href="privacy.html">Privacy Policy</a>.</p>
+    </main>
+    <footer>
+      &copy; 2026 Foxhound Labs &middot; Queueline (<code>com.foxhoundlabs.queueline</code>) &middot; Contact: <a href="mailto:support.foxhoundlabs@gmail.com">support.foxhoundlabs@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
