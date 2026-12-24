@@ -119,16 +119,60 @@
       padding: 2px 6px;
       border-radius: 6px;
     }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 10px;
+      align-items: center;
+    }
     .cta-btn {
-      display: inline-block;
-      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 11px 18px;
       border-radius: 999px;
       background: var(--accent);
       color: #FFFFFF;
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cta-btn.secondary {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .cta-btn.secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .inline-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .inline-copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .action-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 16px;
     }
     footer {
       margin-top: 24px;
@@ -169,11 +213,16 @@
       <h2>How to Request Deletion of Your Queueline Account &amp; Cloud Data</h2>
       <p>If you signed in with Google to use Queueline's optional Cloud Sync, you can request permanent deletion of your Queueline account and all associated cloud data at any time:</p>
       <ol>
-        <li>Send an email to <a href="mailto:support.foxhoundlabs@gmail.com"><strong>support.foxhoundlabs@gmail.com</strong></a> from the <strong>Google email address</strong> you used to sign in to Queueline.</li>
+        <li>Send an email to <a href="mailto:support.foxhoundlabs@gmail.com"><strong>support.foxhoundlabs@gmail.com</strong></a> <button type="button" class="inline-copy-btn" data-copy="support.foxhoundlabs@gmail.com" data-copied="Copied!">Copy email</button> from the <strong>Google email address</strong> you used to sign in to Queueline.</li>
         <li>Use the subject line: <code>Queueline Account &amp; Data Deletion Request</code>.</li>
         <li>Let us know whether you want <strong>full account and cloud data deletion</strong> (default) or <strong>partial cloud data deletion</strong> (for example, clearing your synced library while keeping your sign-in).</li>
       </ol>
-      <p><a class="cta-btn" href="mailto:support.foxhoundlabs@gmail.com?subject=Queueline%20Account%20%26%20Data%20Deletion%20Request&amp;body=Hello%20Foxhound%20Labs%2C%0A%0APlease%20permanently%20delete%20my%20Queueline%20account%20and%20all%20cloud-synced%20data%20associated%20with%20this%20Google%20email%20address.%0A%0ARequest%20type%20(choose%20one)%3A%0A-%20Full%20account%20%2B%20all%20cloud%20data%20deletion%0A-%20Cloud%20library%20data%20only%20(keep%20account)%0A%0AThank%20you.">Email Deletion Request</a></p>
+      <div class="action-row">
+        <a class="cta-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support.foxhoundlabs%40gmail.com&amp;su=Queueline%20Account%20%26%20Data%20Deletion%20Request&amp;body=Hello%20Foxhound%20Labs%2C%0A%0APlease%20permanently%20delete%20my%20Queueline%20account%20and%20all%20cloud-synced%20data%20associated%20with%20this%20Google%20email%20address.%0A%0ARequest%20type%20(choose%20one)%3A%0A-%20Full%20account%20%2B%20all%20cloud%20data%20deletion%0A-%20Cloud%20library%20data%20only%20(keep%20account)%0A%0AThank%20you." target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+        <a class="cta-btn secondary" href="mailto:support.foxhoundlabs@gmail.com?subject=Queueline%20Account%20%26%20Data%20Deletion%20Request&amp;body=Hello%20Foxhound%20Labs%2C%0A%0APlease%20permanently%20delete%20my%20Queueline%20account%20and%20all%20cloud-synced%20data%20associated%20with%20this%20Google%20email%20address.%0A%0ARequest%20type%20(choose%20one)%3A%0A-%20Full%20account%20%2B%20all%20cloud%20data%20deletion%0A-%20Cloud%20library%20data%20only%20(keep%20account)%0A%0AThank%20you.">Open Default Mail App</a>
+        <button type="button" class="cta-btn secondary" data-copy="support.foxhoundlabs@gmail.com" data-copied="Copied email address!">Copy Email Address</button>
+      </div>
+      <p class="action-note">Using webmail or a browser without a default mail app? Click <strong>Open in Gmail</strong> or <strong>Copy Email Address</strong> above.</p>
 
       <h2>What Data Is Deleted</h2>
       <p>Once we verify your email matches your Queueline account, we permanently delete:</p>
@@ -210,5 +259,39 @@
       &copy; 2026 Foxhound Labs &middot; Queueline (<code>com.foxhoundlabs.queueline</code>) &middot; Contact: <a href="mailto:support.foxhoundlabs@gmail.com">support.foxhoundlabs@gmail.com</a>
     </footer>
   </div>
+  <script>
+    (function () {
+      function copyText(text, btn) {
+        var original = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', original);
+        function showDone() {
+          btn.textContent = btn.getAttribute('data-copied') || 'Copied!';
+          setTimeout(function () { btn.textContent = original; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showDone).catch(function () { fallbackCopy(text, showDone); });
+        } else {
+          fallbackCopy(text, showDone);
+        }
+      }
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+      document.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-copy]') : null;
+        if (!btn) return;
+        copyText(btn.getAttribute('data-copy') || '', btn);
+      });
+    })();
+  </script>
 </body>
 </html>
