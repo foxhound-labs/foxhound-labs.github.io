@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Queueline — Crafted by Foxhound Labs</title>
+  <meta name="description" content="Queueline is an ad-free, offline-first podcast player by Foxhound Labs for Android and Web." />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-subtle: #F4EDE3;
+      --text: #1B1815;
+      --muted: #5C534A;
+      --border: #E5DBD0;
+      --accent: #C86A14;
+      --accent-soft: rgba(200, 106, 20, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111316;
+        --surface: #1A1D21;
+        --surface-subtle: #22262B;
+        --text: #F4EFE9;
+        --muted: #B6ADA4;
+        --border: #2E333A;
+        --accent: #F09A3E;
+        --accent-soft: rgba(240, 154, 62, 0.15);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-title { font-weight: 700; font-size: 18px; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    nav a.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+    h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; }
+    .meta { margin: 0 0 24px; font-size: 15px; color: var(--muted); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; color: var(--accent); }
+    .card-desc { font-size: 14px; color: var(--muted); margin: 0; }
+    a { color: var(--accent); }
+    .inline-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .inline-copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-subtle);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      main { padding: 22px 18px; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <div class="brand-mark" aria-hidden="true">Q</div>
+        <div>
+          <div class="brand-title">Queueline</div>
+          <div class="brand-sub">Crafted by Foxhound Labs</div>
+        </div>
+      </a>
+      <nav aria-label="Site navigation">
+        <a href="./" class="active">Overview</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="account-deletion.html">Account &amp; Data Deletion</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Queueline Podcast Player</h1>
+      <p class="meta">An ad-free, offline-first podcast player crafted by <strong>Foxhound Labs</strong> for Android (<code>com.foxhoundlabs.queueline</code>) and Web.</p>
+      <p>Subscribe to any podcast RSS feed, manage your Up Next queue, download episodes for reliable offline listening (including Android Auto &amp; Car Mode), and optionally sync your library across devices with Google Sign-In.</p>
+
+      <div class="cards">
+        <a class="card" href="privacy.html">
+          <div class="card-title">Privacy Policy &rarr;</div>
+          <p class="card-desc">Learn how Queueline protects your privacy with local-first storage, zero ads, disabled Advertising ID, and optional Cloud Sync.</p>
+        </a>
+        <a class="card" href="account-deletion.html">
+          <div class="card-title">Account &amp; Data Deletion &rarr;</div>
+          <p class="card-desc">Step-by-step instructions to request permanent deletion of your optional Google Sync account and Cloud Firestore data.</p>
+        </a>
+      </div>
+
+      <p>Need help or have a question? Email <strong>Foxhound Labs</strong> at <a href="mailto:support.foxhoundlabs@gmail.com">support.foxhoundlabs@gmail.com</a> <button type="button" class="inline-copy-btn" data-copy="support.foxhoundlabs@gmail.com" data-copied="Copied!">Copy email</button> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support.foxhoundlabs%40gmail.com&amp;su=Queueline%20Support" target="_blank" rel="noopener noreferrer">Open in Gmail</a>.</p>
+    </main>
+    <footer>
+      &copy; 2026 Foxhound Labs &middot; Queueline (<code>com.foxhoundlabs.queueline</code>) &middot; Contact: <a href="mailto:support.foxhoundlabs@gmail.com">support.foxhoundlabs@gmail.com</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      function copyText(text, btn) {
+        var original = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', original);
+        function showDone() {
+          btn.textContent = btn.getAttribute('data-copied') || 'Copied!';
+          setTimeout(function () { btn.textContent = original; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showDone).catch(function () { fallbackCopy(text, showDone); });
+        } else {
+          fallbackCopy(text, showDone);
+        }
+      }
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+      document.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-copy]') : null;
+        if (!btn) return;
+        copyText(btn.getAttribute('data-copy') || '', btn);
+      });
+    })();
+  </script>
+</body>
+</html>

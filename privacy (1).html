@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Queueline by Foxhound Labs</title>
+  <meta name="description" content="Privacy Policy for Queueline Podcast Player (Android and Web) by Foxhound Labs, covering offline-first storage, optional Google Sign-In & Cloud Sync, privacy-first anonymous analytics, and bug reports." />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-subtle: #F4EDE3;
+      --text: #1B1815;
+      --muted: #5C534A;
+      --border: #E5DBD0;
+      --accent: #C86A14;
+      --accent-soft: rgba(200, 106, 20, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111316;
+        --surface: #1A1D21;
+        --surface-subtle: #22262B;
+        --text: #F4EFE9;
+        --muted: #B6ADA4;
+        --border: #2E333A;
+        --accent: #F09A3E;
+        --accent-soft: rgba(240, 154, 62, 0.15);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-title { font-weight: 700; font-size: 18px; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    nav a.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; }
+    .meta { margin: 0 0 24px; font-size: 14px; color: var(--muted); }
+    .callout {
+      background: var(--surface-subtle);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 0 0 26px;
+      font-size: 15px;
+    }
+    h2 { margin: 28px 0 10px; font-size: 19px; line-height: 1.3; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-subtle); font-weight: 700; }
+    a { color: var(--accent); }
+    .inline-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .inline-copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-subtle);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      main { padding: 22px 18px; }
+      h1 { font-size: 24px; }
+      th, td { padding: 8px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <div class="brand-mark" aria-hidden="true">Q</div>
+        <div>
+          <div class="brand-title">Queueline</div>
+          <div class="brand-sub">Crafted by Foxhound Labs</div>
+        </div>
+      </a>
+      <nav aria-label="Legal navigation">
+        <a href="./">Overview</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="account-deletion.html">Account &amp; Data Deletion</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Queueline Privacy Policy</h1>
+      <p class="meta"><strong>Effective date:</strong> December 24, 2026 &middot; <strong>Developer:</strong> Foxhound Labs &middot; <strong>Apps covered:</strong> Queueline for Android (<code>com.foxhoundlabs.queueline</code>) and Queueline Web / PWA</p>
+
+      <div class="callout">
+        <strong>Summary:</strong> Queueline is an ad-free, offline-first podcast player. You do not need an account to listen or download podcasts. We never show ads, never sell your data, and disable the Google Advertising ID on Android. Optional Google Sign-In is used solely to sync your podcast library across your own devices.
+      </div>
+
+      <h2>1. Data Stored Locally on Your Device (No Account Required)</h2>
+      <p>By default, Queueline stores your podcast subscriptions, episode metadata, playback positions, Up Next queue, downloaded audio files, app settings, and local crash/diagnostic logs exclusively on your own device (Room SQLite, Android DataStore, and private app storage on Android; browser storage and Cache API on Web).</p>
+      <p>Even if you choose to enable Cloud Sync, the following remain <strong>strictly local on your device</strong> and are never uploaded to our servers:</p>
+      <ul>
+        <li>Downloaded podcast audio files (MP3/AAC) and compressed offline files</li>
+        <li>On-device crash logs, download queue diagnostics, and install diagnostics (unless you explicitly choose to attach diagnostics to a bug report)</li>
+        <li>Home screen launcher icon preferences, widget artwork caches, and Google Play rating prompt eligibility timers</li>
+      </ul>
+
+      <h2>2. Optional Google Sign-In &amp; Cloud Sync (Firebase)</h2>
+      <p>Signing in with Google in <strong>Settings &rarr; Google Sync</strong> is completely optional. If you choose to sign in, Queueline uses <strong>Firebase Authentication</strong> and <strong>Google Cloud Firestore</strong> to sync your library across your devices:</p>
+      <ul>
+        <li><strong>Account Information:</strong> Your Firebase User ID (UID), verified Google email address, and display name/profile photo are used solely to authenticate your session and isolate your private cloud data.</li>
+        <li><strong>Synced Library &amp; Preferences:</strong> Stored privately under your dedicated user document (<code>/users/{yourUid}</code>) and protected by strict Firestore security rules so only your verified account can read or write your records:
+          <ul>
+            <li>Subscribed podcast RSS feed URLs, titles, authors, artwork URLs, and categories</li>
+            <li>Episode playback positions and played/completed status</li>
+            <li>Ordered Up Next queue episode IDs</li>
+            <li>Synced offline download manifest (episode identifiers and public audio URLs so your other signed-in devices can download the same episodes directly—no audio files are uploaded)</li>
+            <li>App settings (brightness &amp; colour theme, font, display size, layout, playback speed, skip intervals, sleep timer default, download retention/network/storage preferences, background refresh interval, and any Car Mode Bluetooth device names you configure)</li>
+          </ul>
+        </li>
+      </ul>
+      <p>All Cloud Sync traffic is encrypted in transit using HTTPS/TLS. You can sign out at any time from Settings, or request full account and cloud data deletion on our <a href="account-deletion.html">Account &amp; Data Deletion</a> page.</p>
+
+      <h2>3. Anonymous, Privacy-First Usage Analytics</h2>
+      <p>Queueline collects limited, anonymous product analytics via <strong>Firebase Analytics (Android)</strong> and a first-party server relay to <strong>Google Analytics 4 (Web)</strong> solely to understand general feature usage (such as screen views, episode play/completion/download counts, show subscribe/unsubscribe counts, search/OPML usage, setting category changes, and rating prompt events) so we can improve the app.</p>
+      <ul>
+        <li><strong>No Ads &amp; Advertising ID Disabled:</strong> Queueline contains zero advertising SDKs. On Android, we explicitly strip the <code>com.google.android.gms.permission.AD_ID</code> permission and disable Advertising ID collection, App-Set/SSAID collection, and all ad storage, ad user data, and ad personalization signals (Google Consent Mode v2 denied).</li>
+        <li><strong>No Personal Identifiers Logged:</strong> Queueline never calls <code>setUserId</code> and enforces an allowlist and PII filter that drops email addresses, user IDs, tokens, and Bluetooth device names before any event is sent.</li>
+        <li><strong>Web Do Not Track:</strong> Queueline Web respects the browser <em>Do Not Track</em> (<code>DNT</code>) signal.</li>
+      </ul>
+
+      <h2>4. User-Submitted Bug Reports</h2>
+      <p>Sending a bug report from <strong>Settings &rarr; Report a bug</strong> is voluntary. When you submit a report, we receive the title, category, description, optional reproduction steps, app platform/version, and—only if you opt in—non-sensitive technical diagnostics (such as screen dimensions, theme/layout settings, or crash details you choose to include).</p>
+      <p>Bug reports are sent through Queueline's server (or temporarily queued in Firestore if offline) to our issue tracker so Foxhound Labs can diagnose and fix issues. Please avoid placing sensitive personal details inside bug descriptions.</p>
+
+      <h2>5. Third-Party Podcast Feeds, Directories &amp; Platform Services</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Purpose</th>
+            <th>Data Handled</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Third-Party Podcast Hosts &amp; RSS Feeds</strong></td>
+            <td>Loading show episodes, cover art, and streaming/downloading audio</td>
+            <td>When you refresh a feed or stream/download an episode, your device (or Queueline Web's stateless HTTPS audio proxy) connects to the podcast publisher's server, which receives standard web request metadata (such as IP address and User-Agent) under that publisher's own privacy policy. Publishers may also embed host-read or dynamic ads inside their own audio files.</td>
+          </tr>
+          <tr>
+            <td><strong>Apple iTunes Search API</strong></td>
+            <td>Searching public podcast directories</td>
+            <td>Search terms entered in the Add Podcasts search box.</td>
+          </tr>
+          <tr>
+            <td><strong>Google Firebase (Auth, Firestore, Analytics)</strong></td>
+            <td>Optional Cloud Sync &amp; anonymous product analytics</td>
+            <td>Account identity &amp; synced library (only if signed in); anonymous app interaction events without Advertising ID.</td>
+          </tr>
+          <tr>
+            <td><strong>Google Play In-App Review (Android)</strong></td>
+            <td>Optional app rating prompt</td>
+            <td>Handled directly by Google Play Services under Google's Privacy Policy.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>6. Android Permissions Explained</h2>
+      <ul>
+        <li><strong>Internet &amp; Network State:</strong> Required to fetch podcast RSS feeds, artwork, audio streams/downloads, and optional Cloud Sync.</li>
+        <li><strong>Media Playback Foreground Service &amp; Notifications:</strong> Keeps audio playing reliably in the background, on the lock screen, and on Android Auto.</li>
+        <li><strong>Bluetooth (<code>BLUETOOTH_CONNECT</code>) — Optional:</strong> Requested only if you enable Car Mode Bluetooth auto-launch, used solely on-device to detect when your selected car stereo connects.</li>
+        <li><strong>Run at Startup (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Restores your scheduled background RSS feed refresh after your phone restarts.</li>
+      </ul>
+
+      <h2>7. Data Retention, Security &amp; Your Choices</h2>
+      <ul>
+        <li><strong>No Data Selling or Sharing for Ads:</strong> We never sell your personal information or share it with data brokers or ad networks.</li>
+        <li><strong>Local Deletion:</strong> Uninstall Queueline or clear app storage in Android settings (or clear site data in your browser) to remove all local files immediately.</li>
+        <li><strong>Cloud Account &amp; Data Deletion:</strong> Signed-in users can request permanent deletion of their Firebase Authentication account and all Cloud Firestore data at any time. See our step-by-step <a href="account-deletion.html">Account &amp; Data Deletion</a> page.</li>
+        <li><strong>Regional Privacy Rights (UK GDPR, EU GDPR, CCPA):</strong> You have the right to request access, correction, export (OPML export is also built into Settings), or deletion of your personal data by emailing <a href="mailto:support.foxhoundlabs@gmail.com">support.foxhoundlabs@gmail.com</a>.</li>
+      </ul>
+
+      <h2>8. Children's Privacy</h2>
+      <p>Queueline is intended for general audiences aged <strong>13 and older</strong> and does not knowingly collect personal data from children under 13. If you believe a child under 13 has provided personal data through optional Cloud Sync or bug reports, please contact us so we can delete it promptly.</p>
+
+      <h2>9. Changes to This Policy &amp; Contact</h2>
+      <p>We may update this Privacy Policy as Queueline evolves. Any changes will be posted on this page with an updated effective date.</p>
+      <p>Questions or privacy requests? Contact <strong>Foxhound Labs</strong> at <a href="mailto:support.foxhoundlabs@gmail.com">support.foxhoundlabs@gmail.com</a> <button type="button" class="inline-copy-btn" data-copy="support.foxhoundlabs@gmail.com" data-copied="Copied!">Copy email</button> or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support.foxhoundlabs%40gmail.com&amp;su=Queueline%20Privacy%20Enquiry" target="_blank" rel="noopener noreferrer">Open in Gmail</a>.</p>
+    </main>
+    <footer>
+      &copy; 2026 Foxhound Labs &middot; Queueline (<code>com.foxhoundlabs.queueline</code>) &middot; Contact: <a href="mailto:support.foxhoundlabs@gmail.com">support.foxhoundlabs@gmail.com</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      function copyText(text, btn) {
+        var original = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', original);
+        function showDone() {
+          btn.textContent = btn.getAttribute('data-copied') || 'Copied!';
+          setTimeout(function () { btn.textContent = original; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showDone).catch(function () { fallbackCopy(text, showDone); });
+        } else {
+          fallbackCopy(text, showDone);
+        }
+      }
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+      document.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-copy]') : null;
+        if (!btn) return;
+        copyText(btn.getAttribute('data-copy') || '', btn);
+      });
+    })();
+  </script>
+</body>
+</html>
